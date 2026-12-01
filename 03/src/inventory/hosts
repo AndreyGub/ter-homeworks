@@ -1,0 +1,10 @@
+[webservers]
+web-1 ansible_host=51.250.70.99 fqdn=fhm3a8enp6tbv962n0lc.auto.internal
+web-2 ansible_host=51.250.83.80 fqdn=fhm47krk3tk17p1kr2vk.auto.internal
+
+[databases]
+main ansible_host=51.250.79.214 fqdn=fhmtp465oco7ff00v58p.auto.internal
+replica ansible_host=51.250.6.162 fqdn=fhmkqdgot7lmuejud0pm.auto.internal
+
+[storage]
+storage ansible_host=51.250.69.138 fqdn=fhmvaflqahau3b5e9bjm.auto.internal
