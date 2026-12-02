@@ -33,7 +33,7 @@ resource "yandex_compute_instance" "storage" {
 
   # 3.  подключаем эти созданные диски
   dynamic "secondary_disk" {
-    for_each = yandex_compute_disk.extra # Берем список наших дисков
+    for_each = yandex_compute_disk.extra  
     content {
       disk_id     = secondary_disk.value.id # Подключаем по ID
       auto_delete = true
