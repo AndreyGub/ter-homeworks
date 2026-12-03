@@ -78,7 +78,7 @@ variable "each_vm" {
 
 ### Доработка  
 В задании я отработал использование мета-аргументов  count  и  for_each
-1. в файле count-vm.tf создал две одинаковые VM web-1 и web-2 с мин. параметрами. Имя формируется как `"web-${count.index + 1}"`, чтобы  не создаалась  web-0 . VM назначена группа безопасности из Задания 1 через параметр `security_group_ids = [yandex_vpc_security_group.example.id]
+1. в файле count-vm.tf создал две одинаковые VM web-1 и web-2 с мин. параметрами. Имя формируется как `"web-${count.index + 1}"`, чтобы  не создаалась  web-0 . VM назначена группа безопасности из задания 1 через параметр `security_group_ids = [yandex_vpc_security_group.example.id]
 <img width="780" height="660" alt="image" src="https://github.com/user-attachments/assets/b32107b3-4c0a-4547-ad2c-bfd450f555af" />
 
 2. в файле `for_each-vm.tf` созданы две ВМ для БД (`main` и `replica`), разных по CPU/RAM/диску, используя `for_each` и общую переменную `each_vm`.
