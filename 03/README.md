@@ -96,7 +96,15 @@ variable "each_vm" {
 2. Создайте в том же файле **одиночную**(использовать count или for_each запрещено из-за задания №4) ВМ c именем "storage"  . Используйте блок **dynamic secondary_disk{..}** и мета-аргумент for_each для подключения созданных вами дополнительных дисков.
 
 ------
+### Доработка 
 
+в файле disk_vm.tf:
+1. Создал 3 одинаковых доп диска по 1 Гб с помощью ресурса yandex_compute_disk и мета-аргумента count = 3
+   <img width="636" height="660" alt="image" src="https://github.com/user-attachments/assets/e567a502-c68f-48cd-add8-deec249cd7f8" />
+
+3. создана одиночная VM с именем storage
+4. для подключения доп дисков к VM storage использован блок dynamic "secondary_disk" и мета-аргумент for_each, который итерируется по созданным дискам `yandex_compute_disk.extra`.
+------
 ### Задание 4
 
 1. В файле ansible.tf создайте inventory-файл для ansible.
