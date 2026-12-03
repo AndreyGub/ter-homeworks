@@ -38,7 +38,26 @@
 
 ------
 
- ![alt text](image.png)
+### Доработка №1:   Удалил файл из отслеживания Git 
+ 
+git rm --cached 03/src/netology.json
+<img width="793" height="61" alt="image" src="https://github.com/user-attachments/assets/45ae16f2-47c4-43ff-a6b4-ca8edea3ad68" />
+
+далее добавлю его в .gitignore.   в корне репы добавлю туда строку:
+
+netology.json
+*.json
+
+ ### Доработка №2:   key_path ссылается на netology.json
+Я скорее всего случайно скопировали не ту строку, когда настраивал переменные. Переменная ssh_key_path должна указывать на публичный ssh-ключ, а не на файл сервисного аккаунта, я все понял. 
+
+исправил так: 
+ # путь к ssh 
+variable "ssh_key_path" {
+  type        = string
+  description = "путь к публичному SSH-ключу"
+  default     = "~/.ssh/id_ed25519.pub"  # исправил вот эту строчку 
+} 
 
 
 ### Задание 2
