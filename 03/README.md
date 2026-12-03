@@ -76,6 +76,17 @@ variable "each_vm" {
 
 ### Ответ: 
 
+### Доработка  
+В задании я отработал использование мета-аргументов  count  и  for_each
+1. в файле count-vm.tf создал две одинаковые VM web-1 и web-2 с мин. параметрами. Имя формируется как `"web-${count.index + 1}"`, чтобы  не создаалась  web-0 . VM назначена группа безопасности из Задания 1 через параметр `security_group_ids = [yandex_vpc_security_group.example.id]
+<img width="780" height="660" alt="image" src="https://github.com/user-attachments/assets/b32107b3-4c0a-4547-ad2c-bfd450f555af" />
+
+2. в файле `for_each-vm.tf` созданы две ВМ для БД (`main` и `replica`), разных по CPU/RAM/диску, используя `for_each` и общую переменную `each_vm`.
+   <img width="802" height="652" alt="image" src="https://github.com/user-attachments/assets/20c9af61-1d2d-44ed-ac54-93397828f596" />
+
+4. с помощью `depends_on = [yandex_compute_instance.db]` в `count-vm.tf` настроил создание веб-серверов строго после баз данных.
+5. SSH-ключ читается в `locals.tf` через функцию `file(var.ssh_key_path)` и передается в `metadata`.
+<img width="537" height="236" alt="image" src="https://github.com/user-attachments/assets/f691a96b-cb9b-45ad-8109-25fef04464f3" />
 
 ------
 
