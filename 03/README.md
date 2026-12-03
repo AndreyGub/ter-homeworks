@@ -38,7 +38,7 @@
 
 ------
 
-### Доработка №1:   Удалил файл из отслеживания git 
+### Доработка №1:   Удалил файл из git 
  
 git rm --cached 03/src/netology.json
 <img width="793" height="61" alt="image" src="https://github.com/user-attachments/assets/45ae16f2-47c4-43ff-a6b4-ca8edea3ad68" />
