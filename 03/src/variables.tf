@@ -102,8 +102,9 @@ variable "each_vm" {
   ]
 }
 
-# Путь к SSH KEY
+# путь к ssh 
 variable "ssh_key_path" {
-  type    = string
-  default = "~/ter-homeworks/02/src/netology.json"
-}
+  type        = string
+  description = "путь к публичному SSH-ключу"
+  default     = "~/.ssh/id_ed25519.pub"  # исправил вот эту строчку 
+} 
